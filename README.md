@@ -146,6 +146,19 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Explicació individual: **[El mètode deleteProduct ens permet eliminar productes, però és importat posar límits (en aquest cas historial) per no eliminar productes per error]**
 - Ús d'IA, si n'hi ha hagut: **[La consulta realitzada a la IA ha estat per poder obrir H2 desde un buscador fent connexió amb la CMD, i també per poder linkejar un producte a l'historial]**
 
+### RA2-ISSUE-07 · [Implementar consultes i mapatge ResultSet]
+
+- Estat: **comprovat**
+- Persona que l'ha iniciat: **[Toni]**
+- Problema inicial: **[Incomplerts els mètodes getInventory, findProductByName i mapProduct, no podiem veure les dades de les taules i no es podien transformar dades en objectes Product]**
+- Decisió aplicada: **[Hem completat els mètodes anteriorment mentats, recorrent els ResultSet amb while, implementar cerca per nom amb PreparedStatement i implementar un mapProduct]**
+- Canvis fets: **[Canvis realitzats a ProductDaoImplJDBC.java, visibles al link de l'evidència]**
+- Prova realitzada: **[Hem provat a executar el codi, i podem veure les taules]**
+- Evidència: **[https://github.com/ToniBemen/CCS_v1_javafx_tz/issues/8#issuecomment-7320423692]**
+- *Commit* o *pull request*: **[Commit]**
+- Explicació individual: **[Amb aquest issue hem après la importància dels mètodes getInventory, findProductByName i mapProduct, lo important de recorrer el ResultSet amb while i que no surti de la capa DAO]**
+- Ús d'IA, si n'hi ha hagut: **[La consulta a la IA ha estat quin era l'import que havia de fer i un error que em sortia al principi ja que no podia veure els productes a JavaFx executat: havia escrit malament una paraula en una línia]**
+
 ### RA2-ISSUE-XX · [títol de l'*issue*]
 
 - Estat: **comprovat**
@@ -158,7 +171,6 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - *Commit* o *pull request*: **[enllaç o identificador]**
 - Explicació individual: **[què pot explicar cada integrant sobre aquesta tasca]**
 - Ús d'IA, si n'hi ha hagut: **[consulta feta, ajuda rebuda i comprovació pròpia]**
-
 ## Proves que hem de poder repetir
 
 | Cas que comprovem | Dades o condicions inicials | Resultat observat | Evidència |

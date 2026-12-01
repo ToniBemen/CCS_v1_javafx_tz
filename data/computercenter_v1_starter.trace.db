@@ -87,3 +87,135 @@ Caused by: org.h2.mvstore.MVStoreException: The file is locked: C:/eclipse-works
 	at org.h2.mvstore.SingleFileStore.open(SingleFileStore.java:81)
 	at org.h2.mvstore.MVStore.<init>(MVStore.java:286)
 	... 68 more
+2026-12-01 18:51:15.850108+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:51:22.561323+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:51:23.528926+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:51:43.257876+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:57:34.614033+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:57:37.152808+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:57:37.648725+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:57:37.840838+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:57:38.016931+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:57:38.184567+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:57:38.344612+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:57:38.505626+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:57:38.657465+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:57:38.816933+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:57:38.992944+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:57:39.144774+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:57:39.297298+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:57:39.456576+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:57:39.609312+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:57:45.312952+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:57:45.728322+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:57:45.928907+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:57:46.120262+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:57:57.928607+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:57:58.128561+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:57:58.288036+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:57:58.440858+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:57:58.608233+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:57:58.775861+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:58:02.680872+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:58:02.896888+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:58:03.089011+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
+2026-12-01 18:59:36.329120+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PRODUCCTS" no encontrada
+Table "PRODUCCTS" not found; SQL statement:
+SELECT * FROM produccts ORDER BY name [42102-224]
