@@ -71,7 +71,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 ### RA2-ISSUE-01 · [Preparar projecte JDBC local]
 
 - Estat: **comprovat**
-- Persona que l'ha iniciat: **[Toni]**
+- Persona que l'ha iniciat: **[Toni][zouhair]**
 - Problema inicial: **[No conectava]**
 - Decisió aplicada: **[Conectar i executar]**
 - Canvis fets: **[Descarregar i linkejar]**
@@ -84,7 +84,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 ### RA2-ISSUE-02 · [Implementar connector, URL i connexió]
 
 - Estat: **comprovat**
-- Persona que l'ha iniciat: **[Toni]**
+- Persona que l'ha iniciat: **[Toni][zouhair]**
 - Problema inicial: **[No conectava JDBC amb H2]**
 - Decisió aplicada: **[Resoldre el TODO amb connect()]**
 - Canvis fets: **[Implementat DriverManager a ProductDaoImplJDBC.java]**
@@ -96,16 +96,18 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 
 ### RA2-ISSUE-XX · [títol de l'*issue*]
 
+### RA2-ISSUE-03 · Crear `products`, `inventory_history` i l'àlies `STOCK_ALERT_LIMIT`
+
 - Estat: **comprovat**
-- Persona que l'ha iniciat: **[nom]**
-- Problema inicial: **[què no funcionava o què faltava]**
-- Decisió aplicada: **[què heu decidit fer i per què]**
-- Canvis fets: **[fitxers o parts del projecte modificades]**
-- Prova realitzada: **[cas que heu provat i resultat observat]**
-- Evidència: **[enllaç a captura, registre, vídeo breu o apartat del repositori]**
-- *Commit* o *pull request*: **[enllaç o identificador]**
-- Explicació individual: **[què pot explicar cada integrant sobre aquesta tasca]**
-- Ús d'IA, si n'hi ha hagut: **[consulta feta, ajuda rebuda i comprovació pròpia]**
+- Persona que l'ha iniciat: [Zouhair]
+- Problema inicial: **El mètode `initSchema()` a `ProductDaoImplJDBC.java` no creava les taules `products` i `inventory_history` ni l'àlies `STOCK_ALERT_LIMIT`, i tampoc afegia la càrrega inicial (*seed*) quan la taula `products` estava buida.**
+- Decisió aplicada: **Implementar `initSchema()` utilitzant `Statement` amb `try-with-resources` per executar `CREATE TABLE IF NOT EXISTS` per a `products` i `inventory_history` (amb clau forana `fk_inventory_product` cap a `products(id)`), crear l'àlies `STOCK_ALERT_LIMIT` apuntant a `dao.ProductDaoImplJDBC.stockAlertLimit` i inserir els productes inicials només si `SELECT COUNT(*) FROM products` retorna `0`.**
+- Canvis fets: **`src/dao/ProductDaoImplJDBC.java` (implementació de `initSchema()`) i `README.md`.**
+- Prova realitzada: **S'ha executat `initSchema()` (i el botó *Inicialitzar esquema* de l'aplicació JavaFX) comprovant que es creen les taules `products` i `inventory_history`, es registra l'àlies `STOCK_ALERT_LIMIT` i s'insereixen els registres *seed* inicials si la taula està buida, sense duplicar-los en execucions posteriors.**
+- Evidència: **[Enllaç o ruta a la captura de pantalla / registre de l'esquema inicialitzat i l'inventari carregat]**
+- *Commit* o *pull request*: **[Identificador del commit al repositori, ex. `abc1234`]**
+- Explicació individual: **Zouhair pot explicar com `initSchema()` inicialitza l'esquema relacional a H2 amb `Statement` i `try-with-resources`, defineix la relació entre `inventory_history` i `products`, registra l'àlies `STOCK_ALERT_LIMIT` i controla la càrrega inicial (*seed*) comprovant si la taula és buida.**
+- Ús d'IA, si n'hi ha hagut: **Consulta d'orientació per estructurar la creació de taules, l'àlies SQL a H2 i la inserció condicional del *seed* a `initSchema()`, adaptant-ho a l'estructura del projecte i comprovant-ne l'execució a l'aplicació.**
 
 ### RA2-ISSUE-04 · [Implementar inserció amb PreparedStatement]
 
@@ -136,7 +138,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 ### RA2-ISSUE-06 · [Implementar eliminacio controlada]
 
 - Estat: **comprovat**
-- Persona que l'ha iniciat: **[Toni]**
+- Persona que l'ha iniciat: **[Toni][zouhair]**
 - Problema inicial: **[Faltava poder eliminar un producte pel nom i informi del resultat]**
 - Decisió aplicada: **[Completar el mètode deleteProduct afegint que no pugui eliminar productes linkejats a un historial]**
 - Canvis fets: **[ProductDaoImplJDBC.java modificat]**
@@ -173,18 +175,18 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Ús d'IA, si n'hi ha hagut: **[He utilitzat la IA per entendre bé com funciona try-with-resources i revisar els mètodes que ja hi havia establerts]**
 
 
-### RA2-ISSUE-XX · [títol de l'*issue*]
+### RA2-ISSUE-09 · Implementar transacció commit/rollback
 
 - Estat: **comprovat**
-- Persona que l'ha iniciat: **[nom]**
-- Problema inicial: **[què no funcionava o què faltava]**
-- Decisió aplicada: **[què heu decidit fer i per què]**
-- Canvis fets: **[fitxers o parts del projecte modificades]**
-- Prova realitzada: **[cas que heu provat i resultat observat]**
-- Evidència: **[enllaç a captura, registre, vídeo breu o apartat del repositori]**
-- *Commit* o *pull request*: **[enllaç o identificador]**
-- Explicació individual: **[què pot explicar cada integrant sobre aquesta tasca]**
-- Ús d'IA, si n'hi ha hagut: **[consulta feta, ajuda rebuda i comprovació pròpia]**
+- Persona que l'ha iniciat: [Zouhair]
+- Problema inicial: **El mètode `registerStockChange` a `ProductDaoImplJDBC.java` no estava implementat (llançava `SQLFeatureNotSupportedException`) i no agrupava l'actualització d'estoc i el registre a `inventory_history` dins d'una transacció atòmica. A més, hi havia dues errades de sintaxi SQL a `initSchema()` (`)//`) i `updateStock()` (`available = ?, WHERE`).**
+- Decisió aplicada: **Implementar una transacció manual JDBC a `registerStockChange` desactivant `autoCommit`, validant que el producte existeixi i que l'estoc resultant no sigui negatiu, executant l'actualització d'estoc i la inserció a `inventory_history`, fent `commit()` si tot va bé o `rollback()` en cas d'error, i restaurant sempre l'estat previ d'`autoCommit` al bloc `finally`.**
+- Canvis fets: **`src/dao/ProductDaoImplJDBC.java` (implementació de `registerStockChange` i correcció de sintaxi SQL a `initSchema` i `updateStock`) i `README.md`.**
+- Prova realitzada: **1) Cas correcte: s'han afegit `+3` unitats a *Mechanical Keyboard* mitjançant *Transacció estoc*, confirmant l'augment d'estoc, la inserció del registre a `inventory_history` i la restauració d'`autoCommit`. 2) Cas d'error controlat: s'ha intentat restar `-12` unitats (superant l'estoc disponible), comprovant que es llança l'error controlat, s'executa el `rollback` sense modificar l'estoc ni l'historial, i es restaura `autoCommit`.**
+- Evidència: **[Enllaç o ruta a les captures de pantalla del cas correcte (+3) i del cas d'error controlat (-12)]**
+- *Commit* o *pull request*: **[Identificador del commit després de fer push, ex. `abc1234`]**
+- Explicació individual: **Zouhair pot explicar com es gestiona una transacció manual en JDBC amb `getAutoCommit()`, `setAutoCommit(false)`, `commit()`, `rollback()` al bloc `catch` i la restauració de l'estat original d'`autoCommit` dins del bloc `finally` per garantir la integritat entre les taules `products` i `inventory_history`.**
+- Ús d'IA, si n'hi ha hagut: **Consulta d'orientació pas a pas per estructurar el flux `try / catch / finally` de la transacció JDBC i verificar els casos de prova (`commit` i `rollback`). S'ha adaptat el codi a les columnes reals de `ProductDaoImplJDBC.java` i s'han comprovat manualment els dos casos d'execució a l'aplicació JavaFX.**
 
 
 ### RA2-ISSUE-XX · [títol de l'*issue*]
