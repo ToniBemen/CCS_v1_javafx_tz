@@ -159,6 +159,20 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Explicació individual: **[Amb aquest issue hem après la importància dels mètodes getInventory, findProductByName i mapProduct, lo important de recorrer el ResultSet amb while i que no surti de la capa DAO]**
 - Ús d'IA, si n'hi ha hagut: **[La consulta a la IA ha estat quin era l'import que havia de fer i un error que em sortia al principi ja que no podia veure els productes a JavaFx executat: havia escrit malament una paraula en una línia]**
 
+### RA2-ISSUE-08 · [Implementar tancament segur de recursos]
+
+- Estat: **comprovat**
+- Persona que l'ha iniciat: **[Toni]**
+- Problema inicial: **[Haviem decomprovar que els mètodes com ara Statement, PreparedStatement i ResultSet, es tanquin correctament després de cada operació per no deixar mètodes oberts.]**
+- Decisió aplicada: **[Hem revisat els mètodes i hem comprovat que utilitzen try-with-resources, ja que permet tancar automàticament els recursos quan finalitza cada operació.]**
+- Canvis fets: **[No ha calgut modificar cap codi perquè ja que els mètodes ja estaven correctament implementats]**
+- Prova realitzada: **[Hem comprovat els mètodes, el tancament de la connexió amb disconnect() i la manera de tancar el servei quan l'aplicació es tanca amb stop()]**
+- Evidència: **[https://github.com/ToniBemen/CCS_v1_javafx_tz/issues/9#issuecomment-7320991821]**
+- *Commit* o *pull request*: **[Commit]**
+- Explicació individual: **[Amb aquest issue he après que és important tancar els recursos JDBC després de cada operació. He comprovat que try-with-resources ho fa automàticament i que la connexió es tanca quan finalitza l'aplicació.]**
+- Ús d'IA, si n'hi ha hagut: **[He utilitzat la IA per entendre bé com funciona try-with-resources i revisar els mètodes que ja hi havia establerts]**
+
+
 ### RA2-ISSUE-XX · [títol de l'*issue*]
 
 - Estat: **comprovat**
@@ -171,6 +185,22 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - *Commit* o *pull request*: **[enllaç o identificador]**
 - Explicació individual: **[què pot explicar cada integrant sobre aquesta tasca]**
 - Ús d'IA, si n'hi ha hagut: **[consulta feta, ajuda rebuda i comprovació pròpia]**
+
+
+### RA2-ISSUE-XX · [títol de l'*issue*]
+
+- Estat: **comprovat**
+- Persona que l'ha iniciat: **[nom]**
+- Problema inicial: **[què no funcionava o què faltava]**
+- Decisió aplicada: **[què heu decidit fer i per què]**
+- Canvis fets: **[fitxers o parts del projecte modificades]**
+- Prova realitzada: **[cas que heu provat i resultat observat]**
+- Evidència: **[enllaç a captura, registre, vídeo breu o apartat del repositori]**
+- *Commit* o *pull request*: **[enllaç o identificador]**
+- Explicació individual: **[què pot explicar cada integrant sobre aquesta tasca]**
+- Ús d'IA, si n'hi ha hagut: **[consulta feta, ajuda rebuda i comprovació pròpia]**
+
+
 ## Proves que hem de poder repetir
 
 | Cas que comprovem | Dades o condicions inicials | Resultat observat | Evidència |
