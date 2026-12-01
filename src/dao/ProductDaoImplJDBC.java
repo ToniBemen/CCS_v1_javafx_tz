@@ -50,7 +50,7 @@ public class ProductDaoImplJDBC implements ProductDao {
 					wholesaler_price DECIMAL(10, 2) NOT NULL,
 					available BOOLEAN NOT NULL DEFAULT TRUE,
 					stock INT NOT NULL DEFAULT 0
-				)//
+				)
 				""";
 
 		String createInventoryHistorySql = """
@@ -136,7 +136,7 @@ public class ProductDaoImplJDBC implements ProductDao {
 
 	@Override
 	public int updateStock(String name, int newStock) throws SQLException {
-		String sql = "UPDATE products SET stock = ?, available = ?, WHERE name = ?";
+		String sql = "UPDATE products SET stock = ?, available = ? WHERE name = ?";
 		
 		try (PreparedStatement pstmt = requireConnection().prepareStatement(sql)) {
 			pstmt.setInt(1, newStock);
@@ -169,10 +169,49 @@ public class ProductDaoImplJDBC implements ProductDao {
 
 	@Override
 	public void registerStockChange(String name, int unitsToAdd) throws SQLException {
-		// TODO RA2-ISSUE-09: desactivar autoCommit, actualitzar estoc, inserir historial, commit o rollback.
-		throw pending("RA2-ISSUE-09 pendent: implementa transaccio commit/rollback.");
+		Connection connection = requireConnection();
+		boolean previousAutoCommit = connection.getAutoCommit();
+
+		try {
+			connection.setAutoCommit(false);
+
+			Product product = findProductByName(name);
+			if (product == null) {
+				throw new SQLException("Producte no trobat: " + name);
+			}
+
+			int newStock = product.getStock() + unitsToAdd;
+			if (newStock < 0) {
+				throw new SQLException("Estoc insuficient per a '" + name + "' (estoc actual: " + product.getStock() + ").");
+			}
+
+			int updated = updateStock(name, newStock);
+			if (updated == 0) {
+				throw new SQLException("No s'ha pogut actualitzar l'estoc de '" + name + "'.");
+			}
+
+			String insertHistorySql = "INSERT INTO inventory_history (product_id, change_amount, reason) VALUES (?, ?, ?)";
+			try (PreparedStatement pstmt = connection.prepareStatement(insertHistorySql)) {
+				pstmt.setInt(1, product.getId());
+				pstmt.setInt(2, unitsToAdd);
+				pstmt.setString(3, unitsToAdd >= 0 ? "Alta/Reposicio d'estoc" : "Baixa/Venda d'estoc");
+				pstmt.executeUpdate();
+			}
+
+			connection.commit();
+		} catch (SQLException | RuntimeException e) {
+			try {
+				connection.rollback();
+			} catch (SQLException rollbackEx) {
+				e.addSuppressed(rollbackEx);
+			}
+			throw e;
+		} finally {
+			connection.setAutoCommit(previousAutoCommit);
+		}
 	}
 
+	
 	@Override
 	public boolean evaluateStockAlertWithProcedure(int stock) throws SQLException {
 		// TODO RA2-ISSUE-10: cridar STOCK_ALERT_LIMIT amb CallableStatement i parametre d'entrada.
