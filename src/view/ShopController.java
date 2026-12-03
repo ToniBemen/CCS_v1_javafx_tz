@@ -1,5 +1,6 @@
 package view;
 
+import java.sql.SQLException;
 import java.util.ArrayList;
 
 import javafx.beans.property.ReadOnlyIntegerWrapper;
@@ -12,6 +13,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import model.Product;
 import service.ProductJdbcService;
+
 
 public class ShopController {
 	@FXML
@@ -175,6 +177,25 @@ public class ShopController {
 	}
 
 	private void showError(Exception e) {
-		statusLabel.setText("Error: " + e.getMessage());
+	    String message;
+
+	    if (e instanceof SQLException sqlException) {
+	        if (sqlException.getErrorCode() == 23505) {
+	            message = "Ja existeix un producte amb aquest nom.";
+	        } else if (sqlException.getErrorCode() == 23503) {
+	            message = "No es pot completar l'operacio perquè hi ha registres relacionats.";
+	        } else {
+	            message = "Error de base de dades: " + sqlException.getMessage();
+	        }
+	    } else if (e instanceof NumberFormatException) {
+	        message = "Introdueix un número vàlid als camps numèrics.";
+	    } else if (e instanceof IllegalArgumentException) {
+	        message = e.getMessage();
+	    } else {
+	        message = e.getMessage() != null ? e.getMessage() : "S'ha produït un error inesperat.";
+	    }
+
+	    statusLabel.setText("Error: " + message);
+	    e.printStackTrace();
 	}
 }

@@ -200,6 +200,19 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Explicació individual: **[És important que a l'hora de completar un mètode tinguem en compte tots els passos necessaris, i que estigui ben tancat per evitar errors]**
 - Ús d'IA, si n'hi ha hagut: **[Consulta per confirmar si el mètode esta ben completat i veure com importar CallableStatement, també per saber si el mètode estava ben implementat i podia o no donar errors]**
 
+### RA2-ISSUE-11 · [Millorar errors de connexio i operacions]
+
+- Estat: **comprovat**
+- Persona que l'ha iniciat: **[Toni]**
+- Problema inicial: **[Faltaven errors controlats de connexió i SQL que siguin comprensibles]**
+- Decisió aplicada: **[Hem decidit modificar els arxius que donaven missatges d'error per poder donar errors més clars]**
+- Canvis fets: **[Modificat ProductJDBCService, LoginController i ShopController (més detallat al link d'abaix)]**
+- Prova realitzada: **[Hem provat amb URLS incorrectes, repetint productes i afegint productes amb estoc negatiu]**
+- Evidència: **[https://github.com/ToniBemen/CCS_v1_javafx_tz/issues/13#issuecomment-7387146088]**
+- *Commit* o *pull request*: **[Commit]**
+- Explicació individual: **[Gràcies a aquesta tasca hem observat la importància de poder controlar els possibles errors que surtin i que l'usuari pugui entendre en tot moment el que està fallant, tot d'una manera controlada]**
+- Ús d'IA, si n'hi ha hagut: **[IA consultada per el canvi d'URL i millores del mètode showError perquè ens comprovi totes les excepcions]**
+
 ### RA2-ISSUE-XX · [títol de l'*issue*]
 
 - Estat: **comprovat**
