@@ -94,8 +94,6 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Explicació individual: **[DriverManager ha servit per realitzar la connexió]**
 - Ús d'IA, si n'hi ha hagut: **[Cap]**
 
-### RA2-ISSUE-XX · [títol de l'*issue*]
-
 ### RA2-ISSUE-03 · Crear `products`, `inventory_history` i l'àlies `STOCK_ALERT_LIMIT`
 
 - Estat: **comprovat**
@@ -189,6 +187,19 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Ús d'IA, si n'hi ha hagut: **Consulta d'orientació pas a pas per estructurar el flux `try / catch / finally` de la transacció JDBC i verificar els casos de prova (`commit` i `rollback`). S'ha adaptat el codi a les columnes reals de `ProductDaoImplJDBC.java` i s'han comprovat manualment els dos casos d'execució a l'aplicació JavaFX.**
 
 
+### RA2-ISSUE-10 · [Implementar procediment o alias amb parametres]
+
+- Estat: **comprovat**
+- Persona que l'ha iniciat: **[Toni]**
+- Problema inicial: **[Faltava completar evaluateStockAlertWithProcedure per poder fer que l'aplicació ens dongui una alerta quan l'estoc és baix]**
+- Decisió aplicada: **[Hem decidit importar CallableStatement i després hem completat el mètode tenint en compte que: Registra els paràmetres de sortida, assigna paràmetres d'entrada, executa la funció, recupera el resultat i retorna true si hi ha una alerta]**
+- Canvis fets: **[Tots els canvis han estat fets a ProductDaoImplJDBC.java, les línies exactes al link de les proves]**
+- Prova realitzada: **[Hem provat a fer un anàlisis d'estoc amb un producte que tenia "estoc 2" i hem comprovat que salta una alerta, després s'ha modificat l'estoc del mateix producte a "5" i no ha saltat cap tipus d'alerta]**
+- Evidència: **[https://github.com/ToniBemen/CCS_v1_javafx_tz/issues/12#issuecomment-7384185019]**
+- *Commit* o *pull request*: **[Commit]**
+- Explicació individual: **[És important que a l'hora de completar un mètode tinguem en compte tots els passos necessaris, i que estigui ben tancat per evitar errors]**
+- Ús d'IA, si n'hi ha hagut: **[Consulta per confirmar si el mètode esta ben completat i veure com importar CallableStatement, també per saber si el mètode estava ben implementat i podia o no donar errors]**
+
 ### RA2-ISSUE-XX · [títol de l'*issue*]
 
 - Estat: **comprovat**
@@ -201,7 +212,6 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - *Commit* o *pull request*: **[enllaç o identificador]**
 - Explicació individual: **[què pot explicar cada integrant sobre aquesta tasca]**
 - Ús d'IA, si n'hi ha hagut: **[consulta feta, ajuda rebuda i comprovació pròpia]**
-
 
 ## Proves que hem de poder repetir
 
