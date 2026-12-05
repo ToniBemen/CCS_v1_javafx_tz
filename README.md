@@ -49,15 +49,15 @@ Marqueu una tasca quan la prova i el rastre al repositori estiguin recollits. El
 
 - [X] [RA2-ISSUE-04 · Inserció de dades](issues/RA2-ISSUE-04-inserir-producte-preparedstatement.md)
 - [X] [RA2-ISSUE-05 · Actualització d'estoc](issues/RA2-ISSUE-05-actualitzar-estoc.md)
-- [ ] [RA2-ISSUE-06 · Eliminació controlada](issues/RA2-ISSUE-06-eliminar-producte-controlat.md)
-- [ ] [RA2-ISSUE-07 · Consultes i resultats](issues/RA2-ISSUE-07-consultar-inventari-resultset.md)
+- [X] [RA2-ISSUE-06 · Eliminació controlada](issues/RA2-ISSUE-06-eliminar-producte-controlat.md)
+- [X] [RA2-ISSUE-07 · Consultes i resultats](issues/RA2-ISSUE-07-consultar-inventari-resultset.md)
 
 ### M3 · Robustesa JDBC
 
-- [ ] [RA2-ISSUE-08 · Tancament de recursos](issues/RA2-ISSUE-08-tancar-recursos.md)
-- [ ] [RA2-ISSUE-09 · Transaccions](issues/RA2-ISSUE-09-transaccio-commit-rollback.md)
-- [ ] [RA2-ISSUE-10 · Procediment amb paràmetres](issues/RA2-ISSUE-10-procediment-parametres.md)
-- [ ] [RA2-ISSUE-11 · Errors de connexió i operacions](issues/RA2-ISSUE-11-errors-connexio-recursos.md)
+- [X] [RA2-ISSUE-08 · Tancament de recursos](issues/RA2-ISSUE-08-tancar-recursos.md)
+- [X] [RA2-ISSUE-09 · Transaccions](issues/RA2-ISSUE-09-transaccio-commit-rollback.md)
+- [X] [RA2-ISSUE-10 · Procediment amb paràmetres](issues/RA2-ISSUE-10-procediment-parametres.md)
+- [X] [RA2-ISSUE-11 · Errors de connexió i operacions](issues/RA2-ISSUE-11-errors-connexio-recursos.md)
 
 ### M4 · Documentació i tancament
 
@@ -105,7 +105,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Evidència: **[Enllaç o ruta a la captura de pantalla / registre de l'esquema inicialitzat i l'inventari carregat]**
 - *Commit* o *pull request*: **[Identificador del commit al repositori, ex. `abc1234`]**
 - Explicació individual: **Zouhair pot explicar com `initSchema()` inicialitza l'esquema relacional a H2 amb `Statement` i `try-with-resources`, defineix la relació entre `inventory_history` i `products`, registra l'àlies `STOCK_ALERT_LIMIT` i controla la càrrega inicial (*seed*) comprovant si la taula és buida.**
-- Ús d'IA, si n'hi ha hagut: **Consulta d'orientació per estructurar la creació de taules, l'àlies SQL a H2 i la inserció condicional del *seed* a `initSchema()`, adaptant-ho a l'estructura del projecte i comprovant-ne l'execució a l'aplicació.**
+- Ús d'IA (si s'escau): **Consultada per obtenir orientació sobre l'estructuració de la creació de taules, l'ús d'àlies SQL a H2 i la inserció condicional de dades inicials dins de `initSchema()`, adaptant aquests elements a l'estructura del projecte i verificant-ne manualment l'execució dins de l'aplicació.**
 
 ### RA2-ISSUE-04 · [Implementar inserció amb PreparedStatement]
 
@@ -184,8 +184,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Evidència: **[Enllaç o ruta a les captures de pantalla del cas correcte (+3) i del cas d'error controlat (-12)]**
 - *Commit* o *pull request*: **[Identificador del commit després de fer push, ex. `abc1234`]**
 - Explicació individual: **Zouhair pot explicar com es gestiona una transacció manual en JDBC amb `getAutoCommit()`, `setAutoCommit(false)`, `commit()`, `rollback()` al bloc `catch` i la restauració de l'estat original d'`autoCommit` dins del bloc `finally` per garantir la integritat entre les taules `products` i `inventory_history`.**
-- Ús d'IA, si n'hi ha hagut: **Consulta d'orientació pas a pas per estructurar el flux `try / catch / finally` de la transacció JDBC i verificar els casos de prova (`commit` i `rollback`). S'ha adaptat el codi a les columnes reals de `ProductDaoImplJDBC.java` i s'han comprovat manualment els dos casos d'execució a l'aplicació JavaFX.**
-
+- Ús d'IA (si s'escau): **S'ha consultat sobre l'estructuració del flux `try / catch / finally` per a la transacció JDBC. Tots els escenaris d'execució s'han verificat manualment dins de l'aplicació JavaFX.**
 
 ### RA2-ISSUE-10 · [Implementar procediment o alias amb parametres]
 
@@ -213,18 +212,32 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Explicació individual: **[Gràcies a aquesta tasca hem observat la importància de poder controlar els possibles errors que surtin i que l'usuari pugui entendre en tot moment el que està fallant, tot d'una manera controlada]**
 - Ús d'IA, si n'hi ha hagut: **[IA consultada per el canvi d'URL i millores del mètode showError perquè ens comprovi totes les excepcions]**
 
-### RA2-ISSUE-XX · [títol de l'*issue*]
+### RA2-ISSUE-12 · Documentar l'execució i la configuració
 
 - Estat: **comprovat**
-- Persona que l'ha iniciat: **[nom]**
-- Problema inicial: **[què no funcionava o què faltava]**
-- Decisió aplicada: **[què heu decidit fer i per què]**
-- Canvis fets: **[fitxers o parts del projecte modificades]**
-- Prova realitzada: **[cas que heu provat i resultat observat]**
-- Evidència: **[enllaç a captura, registre, vídeo breu o apartat del repositori]**
-- *Commit* o *pull request*: **[enllaç o identificador]**
-- Explicació individual: **[què pot explicar cada integrant sobre aquesta tasca]**
-- Ús d'IA, si n'hi ha hagut: **[consulta feta, ajuda rebuda i comprovació pròpia]**
+- Persona que l'ha iniciat: **Zouhair**
+- Problema inicial: **Calia documentar de manera clara i reproduïble com s'executa l'aplicació JavaFX un cop resolts els TODOs JDBC, quin connector i configuració H2 s'utilitzen, quins *issues* de codi s'han completat i quins límits curriculars RA2 es mantenen.**
+- Decisió aplicada: **Actualitzar `README.md` amb les dades reals del connector H2 (`h2` 2.2.224 via JDBC/`DriverManager`), la configuració de connexió i JavaFX 25.0.4 (`view.ComputerCenterShopFxApp` amb `mvn javafx:run` o Eclipse), el llistat d'*issues* resolts (`RA2-ISSUE-01` a `RA2-ISSUE-11`) i la declaració explícita que no s'utilitza ORM, ObjectDB, MongoDB ni fitxers com a persistència principal.**
+- Canvis fets: **`README.md` (apartats *Punt de partida*, *Progrés del backlog* i registre de `RA2-ISSUE-12`).**
+- Prova realitzada: **S'ha revisat el contingut de `README.md` contrastant-lo amb `pom.xml` i `src/dao/ProductDaoImplJDBC.java`, i s'ha comprovat que les instruccions permeten arrencar l'aplicació JavaFX i repetir les proves JDBC.**
+- Evidència: **[Apartat *Punt de partida* i registre de *RA2-ISSUE-12* a `README.md`]**
+- *Commit* o *pull request*: **[Identificador del commit després de fer push, ex. `abc1234`]**
+- Explicació individual: **Zouhair pot explicar com es configura i s'executa el projecte JavaFX + H2 amb JDBC, quins mètodes i *issues* s'han implementat a `ProductDaoImplJDBC.java` i per què el projecte es manté en JDBC relacional sense ORM, ObjectDB, MongoDB ni fitxers com a persistència principal.**
+Ús d'IA, si n'hi ha: **no s'ha utilitzat IA en aquest issue**
+
+## Punt de partida
+
+- Repositori inicial (*starter*) utilitzat: **[https://github.com/ToniBemen/CCS_v1_javafx_tz]**
+- Sistema de gestió de bases de dades relacionals utilitzat: **H2 (`com.h2database:h2:2.2.224`, URL per defecte `jdbc:h2:./data/computercenter_v1_starter;AUTO_SERVER=FALSE`, configurable mitjançant `computercenter.db.url`, `computercenter.db.user` i `computercenter.db.password`)**
+- Connector utilitzat: **Controlador JDBC oficial d'H2 (`org.h2.Driver` a través de `java.sql.DriverManager`, gestionat amb Maven)**
+- Entorn de desenvolupament: **Eclipse IDE amb Java (versió 25), JavaFX 25.0.4 i Maven (`javafx-maven-plugin` 0.0.8, classe principal `view.ComputerCenterShopFxApp`)**
+- Comanda o acció per provar l'execució: **
+Executeu `view.ComputerCenterShopFxApp` des d'Eclipse: feu clic amb el botó dret al projecte, seleccioneu "Run Configuration" i establiu l'objectiu (*goal*) com a `clean javafx:run -Djavafx.platform=mac-aarch64`. Tingueu en compte que aquesta configuració és específica per a equips Mac amb xip M1 (arquitectura aarch64) —ja que no he pogut executar el programa en una màquina virtual amb Windows 11—; un cop en marxa, comproveu les operacions relacionades amb l'inventari, les transaccions, les alertes d'estoc i la gestió d'errors a través de la interfície JavaFX.**
+
+> No incorporeu ORM, Hibernate, ObjectDB, MongoDB, serveis externs ni mecanismes de persistència complexos dins dels fitxers.
+
+
+
 
 ## Proves que hem de poder repetir
 
