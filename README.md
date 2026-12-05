@@ -61,8 +61,8 @@ Marqueu una tasca quan la prova i el rastre al repositori estiguin recollits. El
 
 ### M4 · Documentació i tancament
 
-- [ ] [RA2-ISSUE-12 · Documentar l'execució i la configuració](issues/RA2-ISSUE-12-documentar-execucio-configuracio.md)
-- [ ] [RA2-ISSUE-13 · Preparar el lliurament de la pràctica](issues/RA2-ISSUE-13-lliurament-practica-integradora.md)
+- [X] [RA2-ISSUE-12 · Documentar l'execució i la configuració](issues/RA2-ISSUE-12-documentar-execucio-configuracio.md)
+- [X] [RA2-ISSUE-13 · Preparar el lliurament de la pràctica](issues/RA2-ISSUE-13-lliurament-practica-integradora.md)
 
 ## Registre de treball
 
@@ -215,7 +215,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 ### RA2-ISSUE-12 · Documentar l'execució i la configuració
 
 - Estat: **comprovat**
-- Persona que l'ha iniciat: **Zouhair**
+- Persona que l'ha iniciat: [Zouhair]
 - Problema inicial: **Calia documentar de manera clara i reproduïble com s'executa l'aplicació JavaFX un cop resolts els TODOs JDBC, quin connector i configuració H2 s'utilitzen, quins *issues* de codi s'han completat i quins límits curriculars RA2 es mantenen.**
 - Decisió aplicada: **Actualitzar `README.md` amb les dades reals del connector H2 (`h2` 2.2.224 via JDBC/`DriverManager`), la configuració de connexió i JavaFX 25.0.4 (`view.ComputerCenterShopFxApp` amb `mvn javafx:run` o Eclipse), el llistat d'*issues* resolts (`RA2-ISSUE-01` a `RA2-ISSUE-11`) i la declaració explícita que no s'utilitza ORM, ObjectDB, MongoDB ni fitxers com a persistència principal.**
 - Canvis fets: **`README.md` (apartats *Punt de partida*, *Progrés del backlog* i registre de `RA2-ISSUE-12`).**
@@ -224,6 +224,19 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - *Commit* o *pull request*: **[Identificador del commit després de fer push, ex. `abc1234`]**
 - Explicació individual: **Zouhair pot explicar com es configura i s'executa el projecte JavaFX + H2 amb JDBC, quins mètodes i *issues* s'han implementat a `ProductDaoImplJDBC.java` i per què el projecte es manté en JDBC relacional sense ORM, ObjectDB, MongoDB ni fitxers com a persistència principal.**
 Ús d'IA, si n'hi ha: **no s'ha utilitzat IA en aquest issue**
+
+### RA2-ISSUE-13 · Preparar el lliurament de la pràctica integradora
+
+- Estat: **comprovat**
+- Persona que l'ha iniciat: [Zouhair]
+- Problema inicial: **Calia revisar que tots els TODOs funcionals P0 estiguessin completats, unificar les evidències de funcionament i sintetitzar les decisions tècniques JDBC per tancar el *backlog* de la pràctica integradora RA2.**
+- Decisió aplicada: **Revisar `ProductDaoImplJDBC.java` per verificar que no queda cap mètode pendent (`pending`), completar les taules de proves repetibles i decisions de l'equip al `README.md`, documentar de manera concisa les decisions de connector, consultes, recursos, transacció i procediment, i marcar la llista de verificació final.**
+- Canvis fets: **`README.md` (tancament del *backlog*, taules de proves i decisions, síntesi tècnica JDBC i checklist final).**
+- Prova realitzada: **S'ha comprovat la compilació i execució completa de l'aplicació JavaFX (`view.ComputerCenterShopFxApp`) verificant arrencada, inicialització d'esquema, CRUD amb `PreparedStatement`, transacció `commit`/`rollback`, alerta amb `CallableStatement` i errors controlats.**
+- Evidència: **[Repositori final (`https://github.com/ToniBemen/CCS_v1_javafx_tz`), taula de proves al `README.md` i comentaris amb captures als *issues* #1–#13]**
+- *Commit* o *pull request*: **[Identificador del commit final després de fer push]**
+- Explicació individual: **Zouhair pot defensar l'arquitectura completa de persistència JDBC amb H2: connexió via `DriverManager`, creació d'esquema i *seed*, consultes parametritzades i mapatge `ResultSet`, tancament segur amb `try-with-resources`, transaccions manuals (`commit`/`rollback`) i crida a l'àlies `STOCK_ALERT_LIMIT` amb `CallableStatement`.**
+- Ús d'IA, si escau: **no s'ha utilitzat en aquesta fase**
 
 ## Punt de partida
 
